@@ -6,11 +6,11 @@ plugins {
 }
 
 group = 'org.groovyutil'
-version = '4.0-SNAPSHOT'
+version = '5.0-SNAPSHOT'
 
 java {
-    sourceCompatibility = JavaVersion.VERSION_21
-    targetCompatibility = JavaVersion.VERSION_21
+    sourceCompatibility = JavaVersion.VERSION_25
+    targetCompatibility = JavaVersion.VERSION_25
 }
 
 repositories {
@@ -19,8 +19,8 @@ repositories {
 }
 
 dependencies {
-    implementation 'org.apache.groovy:groovy:4.0.26'
-    implementation 'org.jvmscript:jvmscript:4.0-SNAPSHOT'
+    implementation 'org.apache.groovy:groovy:4.0.29'
+    implementation 'org.jvmscript:jvmscript:5.0-SNAPSHOT'
 }
 
 publishing {
