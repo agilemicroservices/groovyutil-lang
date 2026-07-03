@@ -1,0 +1,10 @@
+# Versions track jvmscript in lockstep - keep groovy here identical to
+# jvmscript's gradle/libs.versions.toml.
+
+[versions]
+groovy = "5.0.6"
+jvmscript = "5.0-SNAPSHOT"
+
+[libraries]
+groovy = { module = "org.apache.groovy:groovy", version.ref = "groovy" }
+jvmscript = { module = "org.jvmscript:jvmscript", version.ref = "jvmscript" }

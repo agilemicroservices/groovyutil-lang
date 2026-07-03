@@ -1,12 +1,11 @@
 plugins {
-    id 'java'
     id 'java-library'
     id 'maven-publish'
     id 'groovy'
 }
 
-group = 'org.groovyutil'
-version = '5.0-SNAPSHOT'
+// group and version are defined in gradle.properties
+// dependency versions live in gradle/libs.versions.toml
 
 java {
     sourceCompatibility = JavaVersion.VERSION_25
@@ -19,8 +18,10 @@ repositories {
 }
 
 dependencies {
-    implementation 'org.apache.groovy:groovy:4.0.29'
-    implementation 'org.jvmscript:jvmscript:5.0-SNAPSHOT'
+    implementation libs.groovy
+    // api: script projects that depend on groovyutil-lang get jvmscript's utility
+    // classes transitively - one dependency instead of two
+    api libs.jvmscript
 }
 
 publishing {
