@@ -8,6 +8,7 @@ import org.codehaus.groovy.control.SourceUnit
 import org.codehaus.groovy.transform.ASTTransformation
 import org.codehaus.groovy.transform.GroovyASTTransformation
 import org.jvmscript.cli.CliUtility
+import org.jvmscript.dataframe.DataFrameUtility
 import org.jvmscript.datetime.DateTimeUtility
 import org.jvmscript.email.EmailUtility
 import org.jvmscript.file.FileUtility
@@ -50,7 +51,8 @@ class DefaultImportASTTransformation implements ASTTransformation {
             S3Utility,
             SSHUtility,
             JsonUtility,
-            BoxUtility]
+            BoxUtility,
+            DataFrameUtility]
 
     @Override
     void visit(ASTNode[] nodes, SourceUnit source) {
