@@ -1,15 +1,17 @@
 plugins {
     id 'java-library'
-    id 'maven-publish'
     id 'groovy'
+    // Maven Central publishing: applies maven-publish, adds the sources and javadoc
+    // jars, generates the POM and uploads to the Central Portal
+    id 'com.vanniktech.maven.publish' version '0.37.0'
 }
 
-// group and version are defined in gradle.properties
-// dependency versions live in gradle/libs.versions.toml
+// group and version are defined in gradle.properties, the artifact name in settings.gradle
 
 java {
     sourceCompatibility = JavaVersion.VERSION_25
     targetCompatibility = JavaVersion.VERSION_25
+    // sources and javadoc jars are added by the maven.publish plugin
 }
 
 repositories {
@@ -18,16 +20,57 @@ repositories {
 }
 
 dependencies {
-    implementation libs.groovy
-    // api: script projects that depend on groovyutil-lang get jvmscript's utility
-    // classes transitively - one dependency instead of two
-    api libs.jvmscript
+    // keep identical to the Groovy version in jvmscript's build.gradle
+    implementation 'org.apache.groovy:groovy:5.0.8'
+    // api: script projects that depend on jvmscript-groovy get jvmscript's utility
+    // classes transitively - one dependency instead of two.
+    // Released in lockstep with jvmscript, so it always depends on the same version.
+    api "org.jvmscript:jvmscript:${version}"
 }
 
-publishing {
-    publications {
-        mavenJava(MavenPublication) {
-            from components.java
+// Maven Central publishing.
+//   ./gradlew publishToMavenLocal      install into ~/.m2 (no credentials needed)
+//   ./gradlew publishToMavenCentral    upload to the Central Portal for review
+// Coordinates come from gradle.properties (group, version) and settings.gradle (name).
+// Credentials and the signing key id live in ~/.gradle/gradle.properties.
+// Release jvmscript first: a released jvmscript-groovy needs a released jvmscript.
+mavenPublishing {
+    publishToMavenCentral()
+
+    // Central requires every release file to be GPG-signed. Snapshots are left
+    // unsigned so publishToMavenLocal works on machines without the signing key.
+    if (!version.toString().endsWith('-SNAPSHOT')) {
+        signAllPublications()
+        // sign through the local gpg agent, so no private key or passphrase is
+        // ever written to a properties file
+        signing.useGpgCmd()
+    }
+
+    // Published next to the jar; Central rejects a release without these fields.
+    pom {
+        name = 'jvmscript-groovy'
+        description = 'Groovy script support for jvmscript: makes the jvmscript utility functions ' +
+                'available in Groovy scripts without import statements.'
+        inceptionYear = '2016'
+        url = 'https://github.com/agilemicroservices/groovyutil-lang'
+        licenses {
+            license {
+                name = 'The Apache License, Version 2.0'
+                url = 'https://www.apache.org/licenses/LICENSE-2.0.txt'
+                distribution = 'repo'
+            }
+        }
+        developers {
+            developer {
+                id = 'agilemicroservices'
+                name = 'agilemicroservices'
+                url = 'https://github.com/agilemicroservices'
+            }
+        }
+        scm {
+            url = 'https://github.com/agilemicroservices/groovyutil-lang'
+            connection = 'scm:git:https://github.com/agilemicroservices/groovyutil-lang.git'
+            developerConnection = 'scm:git:ssh://git@github.com/agilemicroservices/groovyutil-lang.git'
         }
     }
 }

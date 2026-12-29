@@ -1,1 +1,2 @@
-rootProject.name = 'groovyutil-lang'
+// the project name is the published artifact name: org.jvmscript:jvmscript-groovy
+rootProject.name = 'jvmscript-groovy'

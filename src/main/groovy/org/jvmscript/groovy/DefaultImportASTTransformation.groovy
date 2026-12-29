@@ -1,4 +1,4 @@
-package org.groovyutil.lang
+package org.jvmscript.groovy
 
 import org.codehaus.groovy.ast.ASTNode
 import org.codehaus.groovy.ast.ClassHelper
