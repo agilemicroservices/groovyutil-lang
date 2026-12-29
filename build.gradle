@@ -15,8 +15,13 @@ java {
 }
 
 repositories {
-    mavenLocal()
     mavenCentral()
+    mavenLocal {
+        // only for unreleased jvmscript snapshots during development;
+        // a release version is never taken from this machine
+        content { includeGroup 'org.jvmscript' }
+        mavenContent { snapshotsOnly() }
+    }
 }
 
 dependencies {
