@@ -52,6 +52,7 @@ mavenPublishing {
     }
 
     // Published next to the jar; Central rejects a release without these fields.
+    //noinspection GroovyAssignabilityCheck
     pom {
         name = 'jvmscript-groovy'
         description = 'Groovy script support for jvmscript: makes the jvmscript utility functions ' +
